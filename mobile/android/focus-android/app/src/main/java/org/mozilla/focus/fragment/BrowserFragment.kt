@@ -288,13 +288,12 @@ class BrowserFragment : BaseFragment(), UserInteractionHandler, AccessibilityMan
                 components.engine,
                 components.store,
                 binding.readerViewControls,
-                onReaderViewStatusChange = { available, active ->
-                    readerViewAvailable = available
-                    readerViewActive = active
-                    readerViewPageAction.setSelected(active, notifyListener = false)
-                    binding.browserToolbar.invalidateActions()
-                },
-            ),
+            ) { available, active ->
+                readerViewAvailable = available
+                readerViewActive = active
+                readerViewPageAction.setSelected(active, notifyListener = false)
+                binding.browserToolbar.invalidateActions()
+            },
             this,
             view,
         )
